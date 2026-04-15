@@ -2,7 +2,7 @@ import { Sequelize } from "@sequelize/core";
 import { PostgresDialect } from "@sequelize/postgres";
 import { ApiError } from "../utils/ApiError";
 
-const sequelize = new Sequelize({
+export const sequelize = new Sequelize({
   dialect: PostgresDialect,
   database: "students",
   user: "postgres",
