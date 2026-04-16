@@ -1,13 +1,12 @@
 import { DataTypes, Model } from "@sequelize/core";
 import { sequelize } from "../config/db.config";
-import { Course } from "./course.models";
 
 export class Student extends Model {
   declare id: number;
   declare name: string;
   declare email: string;
   declare age: number;
-  declare courseId: number;
+  declare course: string;
 }
 
 Student.init(
@@ -29,17 +28,16 @@ Student.init(
     age: {
       type: DataTypes.INTEGER,
     },
-    courseId: {
-      type: DataTypes.INTEGER,
+    course: {
+      type: DataTypes.STRING,
       allowNull: false,
     },
   },
   {
     sequelize,
     tableName: "students",
+    timestamps: false,
+    // createdAt: false,
+    // updatedAt: false,
   },
 );
-
-/* Associations */
-Course.hasMany(Student, { foreignKey: "courseId" });
-Student.belongsTo(Course, { foreignKey: "courseId" });
