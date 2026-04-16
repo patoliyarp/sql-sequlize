@@ -37,7 +37,6 @@ Student.init(
     sequelize,
     tableName: "students",
     timestamps: false,
-    // createdAt: false,
-    // updatedAt: false,
+    
   },
 );
