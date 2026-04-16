@@ -1,10 +1,13 @@
 import { configDotenv } from "dotenv";
 configDotenv();
 import { app } from "./app";
-import { connectDB } from "./config/db.config";
+import { connectDB, sequelize } from "./config/db.config";
 
 connectDB()
   .then(() => {
+    // Sync models with the database
+    sequelize.sync({ alter: true });
+
     app.listen(process.env.PORT || 8000, () => {
       console.log("sever listen of:3000");
     });
