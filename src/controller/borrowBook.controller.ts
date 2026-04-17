@@ -13,6 +13,11 @@ export const borrowBook = async (
 ) => {
   try {
     const { userId, bookId } = req.body;
+
+    if (!userId || !bookId) {
+      return next(new ApiError("userId and bookId are required", 400));
+    }
+
     const user = await User.findByPk(userId);
     const book = await Book.findByPk(bookId);
     if (!user) {
@@ -20,6 +25,13 @@ export const borrowBook = async (
     }
     if (!book) {
       return next(new ApiError("Book not found", 404));
+    }
+    const existing = await BorrowedBook.findOne({ where: { userId, bookId } });
+
+    if (existing) {
+      return next(
+        new ApiError("This user has already borrowed this book", 409),
+      );
     }
     const borrowedBook = await BorrowedBook.create({ userId, bookId });
     res.status(201).json({
@@ -32,9 +44,6 @@ export const borrowBook = async (
   }
 };
 
-//create controller for books borrowed by a user.
-///○ Users with more than 2 borrowed books.
-
 export const getBorrowedBooksByUser = async (
   req: Request,
   res: Response,
@@ -42,6 +51,7 @@ export const getBorrowedBooksByUser = async (
 ) => {
   try {
     const { userId } = req.params;
+
     const borrowedBooks = await BorrowedBook.findAll({
       where: { userId },
       include: [Book],
@@ -54,7 +64,7 @@ export const getBorrowedBooksByUser = async (
     next(error);
   }
 };
-///○ Users with more than 2 borrowed books.
+
 export const getUsersWithMoreThanTwoBorrowedBooks = async (
   req: Request,
   res: Response,
@@ -86,6 +96,11 @@ export const revokeBook = async (
 ) => {
   try {
     const { userId, bookId } = req.body;
+
+    if (!userId || !bookId) {
+      return next(new ApiError("userId and bookId are required", 400));
+    }
+
     const borrowedBook = await BorrowedBook.findOne({
       where: { userId, bookId },
     });

@@ -9,6 +9,11 @@ export class BorrowedBook extends Model {
 
 BorrowedBook.init(
   {
+    id: {
+      type: DataTypes.INTEGER,
+      autoIncrement: true,
+      primaryKey: true,
+    },
     userId: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -32,15 +37,21 @@ BorrowedBook.init(
 );
 
 // Define associations
-User.belongsToMany(Book, {
-  through: BorrowedBook,
+User.hasMany(BorrowedBook, {
   foreignKey: "userId",
-  otherKey: "bookId",
-  as: "books",
+  as: "borrowedRecords",
 });
-Book.belongsToMany(User, {
-  through: BorrowedBook,
+
+BorrowedBook.belongsTo(User, {
+  foreignKey: "userId",
+  as: "user",
+});
+
+Book.hasMany(BorrowedBook, {
   foreignKey: "bookId",
-  otherKey: "userId",
-  as: "users",
+  as: "borrowedRecords",
+});
+BorrowedBook.belongsTo(Book, {
+  foreignKey: "bookId",
+  as: "book",
 });
