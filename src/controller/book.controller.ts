@@ -35,7 +35,7 @@ export const getAllBooks = async (
   try {
     const books = await Book.findAll();
     //validate books
-    if (!books) {
+    if (!books || books.length == 0) {
       return next(new ApiError("Failed to retrieve books", 500));
     }
     res.status(200).json({ success: true, data: books });
