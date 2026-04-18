@@ -35,7 +35,7 @@ OrderItem.init(
   },
   {
     sequelize,
-    tableName: "products",
+    tableName: "order_items",
     timestamps: false,
   },
 );

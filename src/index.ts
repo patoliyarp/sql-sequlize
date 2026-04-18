@@ -6,7 +6,7 @@ import { connectDB, sequelize } from "./config/db.config";
 connectDB()
   .then(() => {
     // Sync models with the database
-    // sequelize.sync({ alter: true });
+    sequelize.sync({ alter: true });
 
     app.listen(process.env.PORT || 8000, () => {
       console.log("sever listen of:3000");

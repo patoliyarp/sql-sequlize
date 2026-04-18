@@ -3,7 +3,7 @@ import { sequelize } from "../config/db.config";
 
 export class Category extends Model {
   declare id: number;
-  declare name: string;
+  declare category_name: string;
 }
 
 Category.init(
@@ -13,7 +13,7 @@ Category.init(
       autoIncrement: true,
       primaryKey: true,
     },
-    name: {
+    category_name: {
       type: DataTypes.STRING,
       allowNull: false,
     },
