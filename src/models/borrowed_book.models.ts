@@ -3,8 +3,8 @@ import { sequelize } from "../config/db.config";
 import { User } from "./users.models";
 import { Book } from "./books.models";
 export class BorrowedBook extends Model {
-  declare userId: number;
-  declare bookId: number;
+  declare user_id: number;
+  declare book_id: number;
 }
 
 BorrowedBook.init(
@@ -14,14 +14,14 @@ BorrowedBook.init(
       autoIncrement: true,
       primaryKey: true,
     },
-    userId: {
+    user_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       references: { model: User, key: "id" },
       onDelete: "CASCADE",
       onUpdate: "CASCADE",
     },
-    bookId: {
+    book_id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       references: { model: Book, key: "id" },
@@ -38,20 +38,20 @@ BorrowedBook.init(
 
 // Define associations
 User.hasMany(BorrowedBook, {
-  foreignKey: "userId",
+  foreignKey: "user_id",
   as: "borrowedRecords",
 });
 
 BorrowedBook.belongsTo(User, {
-  foreignKey: "userId",
+  foreignKey: "user_id",
   as: "user",
 });
 
 Book.hasMany(BorrowedBook, {
-  foreignKey: "bookId",
+  foreignKey: "book_id",
   as: "borrowedRecords",
 });
 BorrowedBook.belongsTo(Book, {
-  foreignKey: "bookId",
+  foreignKey: "book_id",
   as: "book",
 });

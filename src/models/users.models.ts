@@ -1,6 +1,6 @@
 import { Model, DataTypes } from "@sequelize/core";
 import { sequelize } from "../config/db.config";
-import { Order } from "./order.models";
+import { Orders } from "./order.models";
 
 export class User extends Model {
   declare id: number;
@@ -35,12 +35,12 @@ User.init(
   },
 );
 
-User.hasMany(Order, {
-  foreignKey: "userId",
+User.hasMany(Orders, {
+  foreignKey: "user_id",
   as: "orders",
 });
 
-Order.belongsTo(User, {
-  foreignKey: "userId",
+Orders.belongsTo(User, {
+  foreignKey: "user_id",
   as: "user",
 });

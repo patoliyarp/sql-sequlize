@@ -4,20 +4,20 @@ import { User } from "./users.models";
 import { OrderItem } from "./orderItem.models";
 import { Products } from "./products.models";
 
-export class Order extends Model {
+export class Orders extends Model {
   declare id: number;
-  declare userId: number;
+  declare user_id: number;
   declare totalAmount: number;
 }
 
-Order.init(
+Orders.init(
   {
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true,
     },
-    userId: {
+    user_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: { model: User, key: "id" },
@@ -29,20 +29,20 @@ Order.init(
   },
   {
     sequelize,
-    tableName: "order",
+    tableName: "orders",
     timestamps: true,
   },
 );
 
-Order.hasMany(OrderItem, {
-  foreignKey: "orderId",
+Orders.hasMany(OrderItem, {
+  foreignKey: "order_id",
   as: "items",
 });
 
-OrderItem.belongsTo(Order, {
-  foreignKey: "orderId",
-  as: "order",
+OrderItem.belongsTo(Orders, {
+  foreignKey: "order_id",
+  as: "orders",
 });
 
-OrderItem.belongsTo(Products, { foreignKey: "productId" });
-Products.hasMany(OrderItem, { foreignKey: "productId" });
+OrderItem.belongsTo(Products, { foreignKey: "product_id" });
+Products.hasMany(OrderItem, { foreignKey: "product_id" });
