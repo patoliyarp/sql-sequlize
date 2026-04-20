@@ -1,12 +1,12 @@
 import { Model, DataTypes } from "@sequelize/core";
 import { sequelize } from "../config/db.config";
-import { Order } from "./order.models";
+import { Orders } from "./order.models";
 import { Products } from "./products.models";
 
 export class OrderItem extends Model {
   declare id: number;
-  declare orderId: number;
-  declare productId: number;
+  declare order_id: number;
+  declare product_id: number;
   declare quantity: number;
   declare price: number;
 }
@@ -18,12 +18,12 @@ OrderItem.init(
       autoIncrement: true,
       primaryKey: true,
     },
-    orderId: {
+    order_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: Order, key: "id" },
+      references: { model: Orders, key: "id" },
     },
-    productId: {
+    product_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       references: { model: Products, key: "id" },

@@ -14,7 +14,7 @@ module.exports = {
         autoIncrement: true,
         primaryKey: true,
       },
-      userId: {
+      user_id: {
         type: Sequelize.INTEGER,
         primaryKey: true,
         references: { model: "users", key: "id" },
