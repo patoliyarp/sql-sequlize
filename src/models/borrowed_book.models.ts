@@ -33,25 +33,12 @@ BorrowedBook.init(
     sequelize,
     tableName: "borrowed_book",
     timestamps: false,
+    indexes: [
+      {
+        unique: true,
+        fields: ["user_id", "book_id"],
+        name: "idx_unique_user_book",
+      },
+    ],
   },
 );
-
-// Define associations
-User.hasMany(BorrowedBook, {
-  foreignKey: "user_id",
-  as: "borrowedRecords",
-});
-
-BorrowedBook.belongsTo(User, {
-  foreignKey: "user_id",
-  as: "user",
-});
-
-Book.hasMany(BorrowedBook, {
-  foreignKey: "book_id",
-  as: "borrowedRecords",
-});
-BorrowedBook.belongsTo(Book, {
-  foreignKey: "book_id",
-  as: "book",
-});

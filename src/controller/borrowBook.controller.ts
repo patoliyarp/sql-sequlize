@@ -1,10 +1,10 @@
-//create contrller for borrow book and also wriet revoke book and add route for it
 import { Request, Response, NextFunction } from "express";
 import { sequelize } from "../config/db.config";
 import { BorrowedBook } from "../models/borrowed_book.models";
 import { User } from "../models/users.models";
 import { Book } from "../models/books.models";
 import { ApiError } from "../utils/ApiError";
+import { fn, col } from "@sequelize/core";
 
 export const borrowBook = async (
   req: Request,
@@ -89,6 +89,7 @@ export const getUsersWithMoreThanTwoBorrowedBooks = async (
     next(error);
   }
 };
+
 export const revokeBook = async (
   req: Request,
   res: Response,

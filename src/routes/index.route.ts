@@ -5,13 +5,19 @@ import categoryRoutes from "./category.route";
 import productRoutes from "./product.route";
 import orderRoutes from "./order.route";
 import accountRoutes from "./account.route";
+import userRoutes from "./user.route";
+import postRoutes from "./post.route";
+import analyticRoute from "./analytics.route";
 const router = express.Router();
 
-router.use("/v1/students", studentRoutes);
-router.use("/v1", bookRoutes);
-router.use("/v1/categories", categoryRoutes);
-router.use("/v1/products", productRoutes);
-router.use("/v1", orderRoutes);
-router.use("/v1/accounts", accountRoutes);
+router.use("/students", studentRoutes);
+router.use(bookRoutes);
+router.use("/categories", categoryRoutes);
+router.use("/products", productRoutes);
+router.use(orderRoutes);
+router.use("/accounts", accountRoutes);
+router.use("/users", userRoutes);
+router.use("/posts", postRoutes);
+router.use("/analytic", analyticRoute);
 
 export default router;

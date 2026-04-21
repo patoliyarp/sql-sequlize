@@ -25,6 +25,7 @@ Orders.init(
     totalAmount: {
       type: DataTypes.FLOAT,
       allowNull: false,
+      defaultValue: 0,
     },
   },
   {
@@ -33,16 +34,3 @@ Orders.init(
     timestamps: true,
   },
 );
-
-Orders.hasMany(OrderItem, {
-  foreignKey: "order_id",
-  as: "items",
-});
-
-OrderItem.belongsTo(Orders, {
-  foreignKey: "order_id",
-  as: "orders",
-});
-
-OrderItem.belongsTo(Products, { foreignKey: "product_id" });
-Products.hasMany(OrderItem, { foreignKey: "product_id" });
