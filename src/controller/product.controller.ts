@@ -1,6 +1,7 @@
 import { Products } from "../models/products.models";
 import { Request, Response, NextFunction } from "express";
 import { ApiError } from "../utils/ApiError";
+import { Category } from "../models/category.models";
 
 async function addProduct(req: Request, res: Response, next: NextFunction) {
   try {
@@ -29,12 +30,28 @@ async function getProducts(req: Request, res: Response, next: NextFunction) {
   const limit = parseInt(req.query.limit as string) || 10;
   const skip = (page - 1) * limit;
   try {
-    const products = await Products.findAll({ limit, offset: skip });
+    // const products = await Products.findAll({ limit, offset: skip });
+    const { count, rows: products } = await Products.findAndCountAll({
+      limit,
+      offset: skip,
+      include: [
+        {
+          model: Category,
+          as: "category",
+          attributes: ["id", "name"],
+        },
+      ],
+    });
 
     res.status(200).json({
       success: true,
       message: "Products retrieved successfully",
       data: products,
+      pagination: {
+        total: count,
+        page,
+        limit,
+      },
     });
   } catch (error) {
     next(error);
@@ -74,7 +91,7 @@ const deleteProduct = async (
 ) => {
   try {
     const { id } = req.params;
-    //validation for id
+
     if (!id) {
       return next(new ApiError("Product ID is required", 400));
     }

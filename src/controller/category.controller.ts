@@ -5,6 +5,11 @@ import { ApiError } from "../utils/ApiError";
 async function addCategory(req: Request, res: Response, next: NextFunction) {
   try {
     const { name } = req.body;
+
+    if (!name) {
+      return next(new ApiError("Category name is required", 400));
+    }
+
     const category = await Category.create({ name });
 
     // Return the created category
@@ -39,6 +44,10 @@ async function updateCategory(req: Request, res: Response, next: NextFunction) {
   try {
     const { id } = req.params;
     const { name } = req.body;
+
+    if (!name) {
+      return next(new ApiError("Category name is required", 400));
+    }
 
     const category = await Category.findByPk(id);
     if (!category) {
