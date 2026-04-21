@@ -8,7 +8,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 import indexRoutes from "./routes/index.route";
-app.use("/api", indexRoutes);
+
+app.use("/api/v1", indexRoutes);
 
 app.use(errorMiddleware);
 
