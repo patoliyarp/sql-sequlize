@@ -32,6 +32,8 @@ Account.init(
     sequelize,
     tableName: "account",
     timestamps: true,
+    createdAt: "created_at",
+    updatedAt: "updated_at",
     indexes: [
       {
         name: "idx_account_user_id",
@@ -41,11 +43,3 @@ Account.init(
   },
 );
 
-User.hasMany(Account, {
-  foreignKey: "user_id",
-  as: "account",
-});
-Account.belongsTo(User, {
-  foreignKey: "user_id",
-  as: "user",
-});
