@@ -8,7 +8,7 @@ import {
   deleteBook,
 } from "../controller/book.controller";
 
-const router = Router();
+const router = Router({ mergeParams: true });
 
 router.post("/books", addBook);
 router.get("/books", getAllBooks);

@@ -20,6 +20,16 @@ async function createAccount(req: Request, res: Response, next: NextFunction) {
         throw new ApiError("User not found", 404);
       }
 
+      //check existing account
+      const existingAccount = await Account.findOne({
+        where: { user_id: userId },
+        transaction: t,
+      });
+
+      if (existingAccount) {
+        return next(new ApiError("User alread has an account", 409));
+      }
+
       const account = await Account.create(
         { user_id: userId, balance: 0 },
         { transaction: t },
@@ -47,7 +57,7 @@ async function addBalance(req: Request, res: Response, next: NextFunction) {
       return next(new ApiError("accountId and amount are required", 400));
     }
 
-    if (amount <= 0) {
+    if (Number(amount) <= 0) {
       throw new ApiError("amount must be grater than 0", 400);
     }
 
@@ -68,7 +78,7 @@ async function addBalance(req: Request, res: Response, next: NextFunction) {
 
     res.status(200).json({
       success: true,
-      message: "balance added successfully",
+      message: "Balance added successfully",
       data: result,
     });
   } catch (error) {
@@ -77,50 +87,40 @@ async function addBalance(req: Request, res: Response, next: NextFunction) {
 }
 
 //get balance by user id
-// async function getBalanceByUser(
-//   req: Request,
-//   res: Response,
-//   next: NextFunction,
-// ) {
-//   try {
-//     const { id } = req.body;
-//     if (!id) {
-//       return next(new ApiError("user id is required", 400));
-//     }
-//     const user = await User.findByPk(id, {
-//       include: [
-//         {
-//           model: Account,
-//           as: "account",
-//           attributes: ["balance"],
-//         },
-//       ],
-//     });
 
-//     if (!user) {
-//       throw new ApiError("User not found", 404);
-//     }
+async function getBalanceByUser(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const { userId } = req.params;
 
-//     const balance = user.account.reduce(
-//       (total, account) => total + Number(account.balance),
-//       0,
-//     );
+    if (!userId) {
+      return next(new ApiError("User id is required", 400));
+    }
+    const user = await User.findByPk(userId, {
+      attributes: ["id", "name", "email"],
+      include: {
+        model: Account,
+        as: "account",
+        attributes: ["id", "balance"],
+      },
+    });
 
-//     res.status(200).json({
-//       success: true,
-//       message: "balance retrieved successfully",
-//       data: { balance },
-//     });
-//   } catch (error) {
-//     next(error);
-//   }
-// }
+    if (!user) {
+      return next(new ApiError("User not found", 404));
+    }
+    res.status(200).json({
+      success: true,
+      message: "Balance retrieved success",
+      data: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
 
-async function transferMoney(
-  fromAccountId: number,
-  toAccountId: number,
-  amount: number,
-) {}
 
 async function transfer(req: Request, res: Response, next: NextFunction) {
   try {
@@ -184,4 +184,4 @@ async function transfer(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-export { transfer, addBalance ,createAccount};
+export { transfer, addBalance, createAccount, getBalanceByUser };
